@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fishland</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header-container">
+      <div class="logo">
+        <img src="images/fishland.png" alt="Fishland logo">
+      </div>
+
+      <nav class="nav">
+        <a href="#home">Головна</a>
+        <a href="#news">Новини</a>
+        <a href="#products">Товари</a>
+      </nav>
+
+      <div class="nav-actions">
+        <input type="text" id="searchInput" placeholder="Пошук...">
+        <button id="openAuthBtn">Реєстрація</button>
+        <button id="openCartBtn">🛒</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+  <div class="hero-content">
+    <h1>Все для риболовлі</h1>
+    <p>Вудки, котушки, приманки та аксесуари для справжніх рибалок</p>
+    <button id="heroBtn">Переглянути товари</button>
+  </div>
+</section>
+  <section class="news" id="news">
+      <div class="container">
+        <h2>Новини магазину</h2>
+
+        <div class="news-container">
+          <div class="news-list" id="news-list"></div>
+
+          <div class="news-content" id="news-content">
+            <h3>Оберіть новину</h3>
+            <p>Тут буде текст новини</p>
+          </div>
+        </div>
+        <button id="loadMoreNewsBtn">Більше</button>
+      </div>
+      
+    </section>
+
+    <section class="products" id="products">
+      <div class="container">
+        <h2>Каталог товарів</h2>
+
+        <ul class="filters" id="filters">
+          <li data-category="Усі" class="active">Усі</li>
+          <li data-category="Вудилища">Вудилища</li>
+          <li data-category="Котушки">Котушки</li>
+          <li data-category="Приманки">Приманки</li>
+        </ul>
+
+        <div class="sort-panel">
+          <input type="text" id="productSearch" placeholder="Пошук товару">
+          
+          <select id="sortSelect">
+            <option value="default">Сортування</option>
+            <option value="name-asc">За назвою А-Я</option>
+            <option value="name-desc">За назвою Я-А</option>
+            <option value="price-asc">Ціна ↑</option>
+            <option value="price-desc">Ціна ↓</option>
+          </select>
+
+          <input type="number" id="minPrice" placeholder="Ціна від">
+          <input type="number" id="maxPrice" placeholder="Ціна до">
+        </div>
+
+        <div class="cards" id="products-container"></div>
+        <button id="loadMoreBtn">Показати більше</button>
+      </div>
+    </section>
+    <section class="charts" id="charts">
+  <div class="container">
+    <h2>Популярність товарів</h2>
+
+    <select id="chartType">
+      <option value="column">Гістограма</option>
+      <option value="pie">Кругова діаграма</option>
+      <option value="line">Графік</option>
+    </select>
+
+    <div id="chartContainer" style="height: 370px; width: 100%;"></div>
+  </div>
+</section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 Fishland</p>
+    </div>
+  </footer>
+
+  <aside class="cart-panel" id="cartPanel">
+    <div class="cart-header">
+      <h3>Кошик</h3>
+      <button id="closeCartBtn">×</button>
+    </div>
+
+    <div id="cartItems">
+      <p>Кошик порожній</p>
+    </div>
+  </aside>
+
+  <div class="modal" id="authModal">
+    <div class="modal-content">
+      <button class="close-modal" id="closeAuthBtn">×</button>
+      <h2>Авторизація / Реєстрація</h2>
+
+      <form class="auth-form">
+        <input type="text" placeholder="Ваше ім’я">
+        <input type="email" placeholder="Email">
+        <input type="password" placeholder="Пароль">
+        <button type="submit">Увійти</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="adModal" class="modal">
+  <div class="modal-content">
+    <img src="images/reklamka.png" alt="Реклама" class="ad-image">
+    <h2>Акція!</h2>
+    <p>Знижки до 30% на снасті</p>
+    <p id="adTimer">Закрити через 5</p>
+    <button id="closeAdBtn">Закрити</button>
+
+  </div>
+</div>
+
+  <button id="scrollTopBtn">⬆</button>
+
+  <script src="js/data/data.js"></script>
+  <script src="js/news/news.js"></script>
+  <script src="https://canvasjs.com/assets/script/canvasjs.min.js"></script>
+  <script src="js/script.js"></script>
+  
+</body>
+</html>
